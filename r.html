@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة 💌</title>
+    <!-- مكتبة الاحتفال بالاحتفالات والاحتفال بالورد -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            transition: all 0.4s ease;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #444;
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #ff4b2b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            background-color: #ff416c;
+        }
+
+        .btn-no {
+            background-color: #888;
+            color: white;
+            position: relative;
+        }
+
+        #message-step {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- الخطوة الأولى -->
+        <div id="question-step">
+            <div class="heart">💌</div>
+            <h1>عندك رسالة خاصة.. حابة تقرئينها؟</h1>
+            <div class="buttons">
+                <button class="btn-yes" onclick="showMessage()">نعم ✨</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا 😜</button>
+            </div>
+        </div>
+
+        <!-- الخطوة الثانية (ظهرت رسالتكِ هنا) -->
+        <div id="message-step">
+            <div class="heart">💖</div>
+            <p>
+                أحياناً ما أعرف أصف مكانتك عندي، بس اللي أعرفه وجودك بحياتي من الأشياء اللي أShared أربي عليها.. وأنتِ صدق نعم الصديقة! <br><br>
+                كل عام وأنتِ بخير وسعادة يا قلبي، وكل عام ونحن مع بعض 🌸✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById('question-step').style.display = 'none';
+            document.getElementById('message-step').style.display = 'block';
+
+            // إطلاق القلوب والورود احتفالاً!
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 80);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 80);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+    </script>
+
+</body>
+</html>
